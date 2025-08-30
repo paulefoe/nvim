@@ -16,3 +16,14 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.softtabstop = 4       -- editing feels like an 8-column tab
   end,
 })
+
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "typescript", "typescriptreact" }, -- TS & TSX
+  callback = function()
+    vim.opt_local.expandtab = true   -- use spaces instead of tabs
+    vim.opt_local.tabstop = 2        -- visual width of a tab
+    vim.opt_local.shiftwidth = 2     -- spaces for each indent
+    vim.opt_local.softtabstop = 2    -- spaces per tab while editing
+  end,
+})

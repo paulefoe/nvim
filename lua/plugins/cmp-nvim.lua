@@ -117,3 +117,30 @@ require'lspconfig'.gopls.setup({
 require'lspconfig'.yamlls.setup{
 	capabilities = capabilities
 }
+
+
+require('lspconfig')['ts_ls'].setup {
+  capabilities = capabilities,
+  settings = {
+    typescript = {
+      inlayHints = { includeInlayParameterNameHints = "all" },
+      suggest = { completeFunctionCalls = true },
+    },
+    javascript = {
+      inlayHints = { includeInlayParameterNameHints = "all" },
+      suggest = { completeFunctionCalls = true },
+    },
+  },
+}
+
+-- -- Optional: organize imports + format on save for TS/JS
+-- vim.api.nvim_create_autocmd({"BufWritePre"}, {
+--   pattern = { "*.ts", "*.tsx", "*.js", "*.jsx" },
+--   callback = function()
+--     pcall(vim.lsp.buf.code_action, {
+--       context = { only = { "source.organizeImports" } },
+--       apply = true,
+--     })
+--     vim.lsp.buf.format()
+--   end,
+-- })
